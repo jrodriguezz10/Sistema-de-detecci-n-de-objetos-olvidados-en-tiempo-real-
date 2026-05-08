@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+runs/
+alerts/
+data/coco2017/
+data/coco_personal_objects/
+data/raw/
+*.part

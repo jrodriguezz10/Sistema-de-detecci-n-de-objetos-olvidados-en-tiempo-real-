@@ -1,0 +1,26 @@
+# Plantilla de dataset YOLO para datos propios.
+# Estructura esperada:
+# data/dataset/
+#   images/train/*.jpg
+#   images/val/*.jpg
+#   labels/train/*.txt
+#   labels/val/*.txt
+#
+# Cada .txt usa formato YOLO:
+# class_id x_center y_center width height
+# con valores normalizados entre 0 y 1.
+
+path: data/dataset
+train: images/train
+val: images/val
+
+names:
+  0: person
+  1: backpack
+  2: handbag
+  3: suitcase
+  4: laptop
+  5: cell phone
+  6: book
+  7: bottle
+  8: umbrella

@@ -1,0 +1,18 @@
+# Dataset derivado de COCO 2017 Train images para el proyecto.
+# Generar archivos con:
+# python scripts/prepare_coco2017_personal_objects.py
+
+path: data/coco2017
+train: train_personal_objects.txt
+val: val_personal_objects.txt
+
+names:
+  0: person
+  1: backpack
+  2: handbag
+  3: suitcase
+  4: laptop
+  5: cell phone
+  6: book
+  7: bottle
+  8: umbrella

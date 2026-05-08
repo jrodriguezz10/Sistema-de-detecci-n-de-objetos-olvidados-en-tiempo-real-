@@ -1,0 +1,52 @@
+camera:
+  # 1 = camara externa USB. Usa 0 si quieres la webcam interna.
+  source: 1
+
+model:
+  # Peso preentrenado con COCO. El archivo yolo11n.pt ya esta en el proyecto.
+  weights: yolo11n.pt
+  fallback_weights:
+    - yolov8n.pt
+  imgsz: 640
+  conf: 0.35
+  iou: 0.5
+  device: auto
+
+tracking:
+  tracker: bytetrack.yaml
+  people_classes:
+    - person
+  object_classes:
+    - backpack
+    - handbag
+    - suitcase
+    - laptop
+    - cell phone
+    - book
+    - bottle
+    - umbrella
+
+forgotten_logic:
+  # Tiempo minimo que el objeto debe estar casi quieto.
+  # Para demo esta en 2s. En una instalacion real puedes usar 4-8s.
+  static_seconds: 2.0
+  # Tiempo adicional separado de una persona para marcarlo como olvidado.
+  # Para demo esta en 3s. En una instalacion real puedes usar 8-20s.
+  abandoned_seconds: 3.0
+  # Movimiento maximo permitido para considerar que el objeto sigue quieto.
+  movement_tolerance_px: 18
+  # Distancia maxima para asociar inicialmente un objeto a una persona.
+  owner_distance_px: 180
+  # Si hay una persona dentro de esta distancia, el objeto se considera atendido.
+  near_person_distance_px: 160
+  # Tiempo para borrar tracks que ya no aparecen.
+  max_missing_seconds: 2.0
+
+display:
+  show: true
+  show_fps: true
+  line_thickness: 2
+  alert_popup_seconds: 5.0
+  alert_beep: true
+  save_alert_frames: false
+  alerts_dir: alerts
